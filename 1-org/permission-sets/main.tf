@@ -79,6 +79,17 @@ resource "aws_ssoadmin_managed_policy_attachment" "this" {
   managed_policy_arn = each.value.policy
 }
 
+# What the AWS managed policy leaves out, for permission sets that name an
+# `inline_policy` file (in policies/). Billing: the job-function policy has no
+# cost forecast, cost anomalies or recommended actions, which the Billing home
+# page shows as "Access denied".
+resource "aws_ssoadmin_permission_set_inline_policy" "this" {
+  for_each           = { for k, v in local.org.permission_sets : k => v if try(v.inline_policy, null) != null }
+  instance_arn       = local.instance_arn
+  permission_set_arn = aws_ssoadmin_permission_set.this[each.key].arn
+  inline_policy      = file("${path.module}/${each.value.inline_policy}")
+}
+
 # --- Users ----------------------------------------------------------------------
 # Cloud Identity Free can't provision users to AWS, so they are created here.
 # The user name must equal the Google primary e-mail. Users made by hand

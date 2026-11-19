@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CostExplorerAndAnomalies",
+      "Effect": "Allow",
+      "Action": [
+        "ce:Get*",
+        "ce:Describe*",
+        "ce:List*",
+        "ce:CreateAnomalyMonitor",
+        "ce:CreateAnomalySubscription",
+        "ce:UpdateAnomalyMonitor",
+        "ce:UpdateAnomalySubscription",
+        "ce:DeleteAnomalyMonitor",
+        "ce:DeleteAnomalySubscription",
+        "ce:ProvideAnomalyFeedback"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BillingHomeWidgets",
+      "Effect": "Allow",
+      "Action": [
+        "bcm-recommended-actions:ListRecommendedActions",
+        "bcm-dashboards:Get*",
+        "bcm-dashboards:List*",
+        "bcm-data-exports:Get*",
+        "bcm-data-exports:List*",
+        "cost-optimization-hub:Get*",
+        "cost-optimization-hub:List*",
+        "budgets:Describe*",
+        "budgets:View*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

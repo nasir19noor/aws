@@ -274,6 +274,19 @@ Notes:
   (since deleted), not a user assignment, so `existing_assignments` is empty.
   `nasir@nasir.id` is now an organization admin and billing admin through
   `permission_sets_principal`; Terraform creates all its assignments.
+- **A permission set can add an inline policy** with `inline_policy:` (a JSON
+  file under `1-org/permission-sets/policies/`), for what its AWS managed
+  policy lacks. `Billing` uses it: `job-function/Billing` has no
+  `ce:GetCostForecast`, cost anomaly actions or
+  `bcm-recommended-actions:ListRecommendedActions`, so those Billing home
+  widgets showed "Access denied" (`policies/billing.json`).
+- **Billing for Identity Center roles in the management account** also needs
+  *IAM user and role access to Billing information* activated there. That is
+  a root-only console setting (Account › IAM user and role access to Billing
+  information › Edit › Activate IAM Access); `account_defaults.
+  iam_user_access_to_billing` only applies to member accounts Organizations
+  creates. Until it is on, every billing page denies the `Billing` role —
+  even what its policy allows, such as month-to-date cost.
 - **Access Analyzer's service-linked role** (`AWSServiceRoleForAccessAnalyzer`)
   must exist in the management account before an organization analyzer can
   be created; `access-analyzer` creates it (free). If it already exists, set

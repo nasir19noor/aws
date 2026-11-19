@@ -85,6 +85,9 @@ org:
       session_duration: "PT8H"
     Billing:
       policy: "arn:aws:iam::aws:policy/job-function/Billing"
+      # Adds Cost Explorer reads (forecast, anomalies), recommended actions and
+      # Cost Optimization Hub, which the managed policy lacks.
+      inline_policy: "policies/billing.json"     # relative to 1-org/permission-sets
       session_duration: "PT4H"
   # Permission sets that already exist in Identity Center (made by hand) and
   # are imported instead of created.
